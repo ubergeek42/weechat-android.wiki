@@ -16,6 +16,7 @@ The first step is to update the android project configuration so ant knows where
 ### Build the project
 The default ant task will build the library, android application, and example client.  Simply run:
 
+    $ cd ..
     $ ant
 
 ##Building and using Eclipse
