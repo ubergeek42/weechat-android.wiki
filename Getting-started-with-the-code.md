@@ -24,7 +24,7 @@ Eclipse is much more user friendly than ant, and I've tried to make it as simple
 
 1. Start eclipse.  Point it to the eclipse-ws directory for it's workspace.
 2. File->Import
-3. Under General, choose "Existing Projects into Workspace"
+3. Under General, choose "General / Existing Projects into Workspace"
 4. On the next page, choose Browse for "Select root directory", then choose the eclipse-ws directory.
 5. Two projects should show up, make sure they are checked, then click Finish.
 
