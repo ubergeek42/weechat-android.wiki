@@ -8,7 +8,7 @@ If you don't want to use eclipse, or want to automate the build process, you can
 ### Update the android build path
 The first step is to update the android project configuration so ant knows where your android sdk is installed.
 
-    $ cd weechat-android
+    $ cd weechat-android/weechat-android/
     $ android update project --path .
     Updated local.properties
     Added file ./proguard-project.txt
