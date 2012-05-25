@@ -57,7 +57,7 @@ Since weechat is now listening for connections on port 8001, you need to make su
 #### Allow unknown sources
 The first thing you must do is enable installation of applications that come from outside the Android Market.  To do this, under settings, choose Applications, then check the box "Unknown Sources".
 #### Download and install the app
-Navigate to the [main download page](downloads), or snap the QR code with a barcode scanner to download the apk file.  Once it finishes downloading, tap on it and it will prompt you to install.  Once installation completes, you can choose to open the app.
+Navigate to the [main download page](http://github.com/ubergeek42/weechat-android/downloads), or snap the QR code with a barcode scanner to download the apk file.  Once it finishes downloading, tap on it and it will prompt you to install.  Once installation completes, you can choose to open the app.
 #### Configure the app
 The first time you run the app, you will need to configure it.  Press Menu, then Preferences.
 
