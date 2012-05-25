@@ -1,1 +1,1 @@
-[Quickstart to coding guide](Getting started with the code) - A basic introduction to cloning the code, and setting it up in eclipse so you  can begin hacking on it. 
+[Quickstart to coding guide](Getting-started-with-the-code) - A basic introduction to cloning the code, and setting it up in eclipse so you  can begin hacking on it. 
