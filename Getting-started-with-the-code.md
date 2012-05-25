@@ -5,28 +5,31 @@ You need to get the code first before you can do anything.  Clone it from here:
 
 ## Building with ant
 If you don't want to use eclipse, or want to automate the build process, you can use ant.(This is how the official releases are created.)
+
 ### Update the android build path
 The first step is to update the android project configuration so ant knows where your android sdk is installed.
 
-    $ cd weechat-android/weechat-android/
-    $ android update project --path .
+    $ cd weechat-android
+    $ android update project --path weechat-android
     Updated local.properties
-    Added file ./proguard-project.txt
+    Added file weechat-android/proguard-project.txt
 
 ### Build the project
 The default ant task will build the library, android application, and example client.  Simply run:
 
-    $ cd ..
     $ ant
+
+The resulting debug apk can then be found in `weechat-android/bin/WeechatAndroid-debug.apk`
 
 ##Building and using Eclipse
 Eclipse is much more user friendly than ant, and I've tried to make it as simple as possible to get started.
 
-1. Start eclipse.  Point it to the eclipse-ws directory for it's workspace.
+1. Start eclipse.  Point it to the eclipse-ws directory inside the cloned repository for it's workspace.
 2. File->Import
 3. Under General, choose "General / Existing Projects into Workspace"
-4. On the next page, choose Browse for "Select root directory", then choose the weechat-android (git main directory) directory.
-5. Two projects should show up, make sure they are checked, then click Finish.
+4. On the next page, choose Browse for "Select root directory", then choose the eclipse-ws directory.
+5. Two projects should show up, and make sure the checkboxes next to them are checked.
+6. Leave the rest of the settings alone, then click Finish.
 
 ###Running the application
 1. Run->Run Configurations
