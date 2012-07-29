@@ -3,38 +3,44 @@ You need to get the code first before you can do anything.  Clone it from here:
 
     $ git clone git://github.com/ubergeek42/weechat-android.git
 
-## Building with ant
-If you don't want to use eclipse, or want to automate the build process, you can use ant.(This is how the official releases are created.)
+## Building with maven
+If you don't want to use eclipse, or want to automate the build process, you can use maven.(This is how the official releases are created.)
 
-### Update the android build path
-The first step is to update the android project configuration so ant knows where your android sdk is installed.
+### Compiling the code
+All you should need to do is run something like:
 
-    $ cd weechat-android
-    $ android update project --path weechat-android
-    Updated local.properties
-    Added file weechat-android/proguard-project.txt
+    $ mvn clean install
 
-### Build the project
-The default ant task will build the library, android application, and example client.  Simply run:
-
-    $ ant
-
-The resulting debug apk can then be found in `weechat-android/bin/WeechatAndroid-debug.apk`
+Which will produce an apk file in `weechat-android/target/`
 
 ##Building and using Eclipse
-Eclipse is much more user friendly than ant, and I've tried to make it as simple as possible to get started.
+Eclipse is a lost more useful than running maven from the command line, and since it is one of the more popular IDE's for java development I've included the steps below to get it working.  These were tested with Eclipse Juno(4.2), but I believe it should be working with Indigo(3.7) as well.
 
-1. Start eclipse.  Point it to the eclipse-ws directory inside the cloned repository for it's workspace.
-2. File->Import
-3. Under General, choose "General / Existing Projects into Workspace"
-4. On the next page, choose Browse for "Select root directory", then choose the eclipse-ws directory.
-5. Two projects should show up, and make sure the checkboxes next to them are checked.
-6. Leave the rest of the settings alone, then click Finish.
+### Prerequisites
+Since the maven integration for android apklib's isn't 100% working properly, we have a little bit of setup to do.  Download actionbarsherlock, and extract it somewhere on your disk.  We will be needing the library/ directory.
 
-###Running the application
-1. Run->Run Configurations
-2. Expand "Android Application" on the left, then click on "weechat-android".
-3. Click Run at the bottom of the window.  Eclipse will launch the program in your emulator if available, or prompt you where to run it.
+    $ curl -L https://github.com/JakeWharton/ActionBarSherlock/tarball/4.1.0 | tar -zx
+
+#### Import the ActionBarSherlock library.
+1. Start eclipse.  Choose any directory you wish for your workspace.
+2. File->New->Other
+3. Under Android, choose "Android Project from Existing Code"
+4. Point the root directory to the `library` directory inside the actionbarsherlock directory.
+5. Finish
+6. Edit the project properties, and go to the "Java Compiler" section.  Make sure the Compiler Compliance Level is set to 1.6.
+
+#### Import the weechat-android projects
+1. File->Import...
+2. Under Maven, select "Existing Maven Projects"
+3. Point the root directory to where you cloned the weechat-android repository.
+4. Select only the weechat-relay, and weechat-android projects to import for now.
+5. Finish
+6. Edit the project properties for weechat-android. Under the "Android" section, remove any "Library" entries from the bottom, then click "Add..." and choose the library project we imported earlier.
+7. Force a clean/rebuild of the workspace: Project->Clean.
+8. Verify that there are no errors under the "Problems" tab.
 
 ### Troubleshooting
-Eclipse gets confused sometimes.  If you are left with any build errors, right click on the weechat-android project, and select Properties.  Click on the "Android" section on the left hand side, then under Libraries, click Delete, then Add, and choose the weechat-relay project.  Force a rebuild by choosing Project->Clean.
+Eclipse gets confused sometimes.  Force a rebuild by choosing Project->Clean.
+
+Any other problems?  
+File an issue, send me an email, or join our (small) channel on freenode, #weechat-android.
