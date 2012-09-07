@@ -8,8 +8,9 @@ Note: Support for highlights in irc/other buffers is only supported if you are r
 This app is built to target Android devices running Android 2.1 or higher.  I have personally tested it on Android 2.3.3, but have heard reports of it working on other devices.  If it works fine on your device, add it to the list below:
 
 Tested devices:
-* Samsung Epic 4G(Not the touch) - Android 2.3.3 - Works fine.
-* Android Emulator - Android 2.1 - Works fine.
+* Samsung Epic 4G(Not the touch) – Android 2.3.3 - Works fine.
+* Android Emulator - Android 2.1 – Works fine.
+* Samsung / Google Galaxy Nexus – Works fine.
 
 ## Configure weechat
 Since this relies on the relay plugin built into weechat, we need to configure it first.  The following is the help message for the relay plugin in 0.3.8-rc2.
