@@ -1,6 +1,6 @@
 [Quickstart](wiki/Quickstart-Guide) - A quick introduction to setting up weechat and installing the app.
 
-[SSL Support](wiki/SSL-weechat) - A quick guide on configuring the connection to use ssl for encryption.
+[SSL Support](wiki/Using-SSL-with-Weechat) - A quick guide on configuring the connection to use ssl for encryption.
 
 [Encryption with Stunnel](wiki/Setting-up-stunnel) - A quick guide on configuring the connection to use stunnel for encryption.
 
