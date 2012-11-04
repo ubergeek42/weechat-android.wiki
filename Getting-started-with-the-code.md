@@ -44,7 +44,7 @@ It might be nice to rename the two imported libraries to have real names.  Right
 1. File->Import...
 2. Under Maven, select "Existing Maven Projects"
 3. Point the root directory to where you cloned the weechat-android repository.
-4. Select only the weechat-relay, and weechat-android projects to import for now.
+4. Unselect the parent pom.xml, then select only the weechat-relay, and weechat-android projects to import for now.(There should only be 2 things checked)
 5. Finish
 6. Edit the project properties for weechat-android. Under the "Android" section, remove any "Library" entries from the bottom, then click "Add..." and choose the actionbarsherlock library project we imported earlier.  Repeat for the viewpagerindicator library.
 7. Force a clean/rebuild of the workspace: Project->Clean.
