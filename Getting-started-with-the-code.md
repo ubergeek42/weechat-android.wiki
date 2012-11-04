@@ -17,9 +17,10 @@ Which will produce an apk file in `weechat-android/target/`
 Eclipse is a lost more useful than running maven from the command line, and since it is one of the more popular IDE's for java development I've included the steps below to get it working.  These were tested with Eclipse Juno(4.2), but I believe it should be working with Indigo(3.7) as well.
 
 ### Prerequisites
-Since the maven integration for android apklib's isn't 100% working properly, we have a little bit of setup to do.  Download actionbarsherlock, and extract it somewhere on your disk.  We will be needing the library/ directory.
+Since the maven integration for android apklib's isn't 100% working properly, we have a little bit of setup to do.  Download actionbarsherlock, and extract it somewhere on your disk.  We will be needing the library/ directory.  We also need ViewPagerIndicator, and we get it in the same manner.
 
     $ curl -L https://github.com/JakeWharton/ActionBarSherlock/tarball/4.1.0 | tar -zx
+    $ curl -L https://github.com/JakeWharton/Android-ViewPagerIndicator/tarball/master | tar -zx
 
 #### Import the ActionBarSherlock library.
 1. Start eclipse.  Choose any directory you wish for your workspace.
@@ -29,13 +30,23 @@ Since the maven integration for android apklib's isn't 100% working properly, we
 5. Finish
 6. Edit the project properties, and go to the "Java Compiler" section.  Make sure the Compiler Compliance Level is set to 1.6.
 
+#### Import the ViewPagerIndicator library
+1. In eclipse, File->New->Other.
+2. Under Android, choose "Android project from existing code"
+4. Point the root directory to the `library` directory inside the viewpagerindicator directory.
+5. Finish.
+6. Edit the project properties, and go to the "Java Compiler" section.  Make sure the Compiler Compliance Level is set to 1.6.
+
+#### Cleanup
+It might be nice to rename the two imported libraries to have real names.  Right click on the project and select Refactor->Rename.  Choose something more reasonable than 'library'.
+
 #### Import the weechat-android projects
 1. File->Import...
 2. Under Maven, select "Existing Maven Projects"
 3. Point the root directory to where you cloned the weechat-android repository.
 4. Select only the weechat-relay, and weechat-android projects to import for now.
 5. Finish
-6. Edit the project properties for weechat-android. Under the "Android" section, remove any "Library" entries from the bottom, then click "Add..." and choose the library project we imported earlier.
+6. Edit the project properties for weechat-android. Under the "Android" section, remove any "Library" entries from the bottom, then click "Add..." and choose the actionbarsherlock library project we imported earlier.  Repeat for the viewpagerindicator library.
 7. Force a clean/rebuild of the workspace: Project->Clean.
 8. Verify that there are no errors under the "Problems" tab.
 
