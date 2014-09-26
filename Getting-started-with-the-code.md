@@ -3,15 +3,21 @@ You need to get the code first before you can do anything.  Clone it from here:
 
     $ git clone git://github.com/ubergeek42/weechat-android.git
 
-## Building with maven
-If you don't want to use eclipse, or want to automate the build process, you can use maven.(This is how the official releases are created.)
+## Building with gradle
+If you don't want to use eclipse, or want to automate the build process, you can use gradle.(This is how the official releases are created.)
+
+For this you need to download the Android SDK from here: https://developer.android.com/sdk/index.html (the one without ADT is enough). Extract the zip and run:
+
+    $ ./android-sdk-linux/tools/android
+
+And select Android SDK Build-tools 19.1 and Android Support Repository in addition to the defaults.
 
 ### Compiling the code
 All you should need to do is run something like:
 
-    $ mvn clean install
+    $ ANDROID_HOME=/path/to/android-sdk-linux/ ./gradlew
 
-Which will produce an apk file in `weechat-android/target/`
+Which will produce an `weechat-android-debug.apk` file in `weechat-android/build/outputs/apk/`
 
 ##Building and using Eclipse
 Eclipse is a lost more useful than running maven from the command line, and since it is one of the more popular IDE's for java development I've included the steps below to get it working.  These were tested with Eclipse Juno(4.2), but I believe it should be working with Indigo(3.7) as well.
