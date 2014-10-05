@@ -20,7 +20,7 @@ All you should need to do is run something like:
 Which will produce an `weechat-android-debug.apk` file in `weechat-android/build/outputs/apk/`
 
 ##Building and using Eclipse
-Eclipse is a lost more useful than running maven from the command line, and since it is one of the more popular IDE's for java development I've included the steps below to get it working.  These were tested with Eclipse Juno(4.2), but I believe it should be working with Indigo(3.7) as well.
+Eclipse is a lot more useful than running maven from the command line, and since it is one of the more popular IDE's for java development I've included the steps below to get it working.  These were tested with Eclipse Juno(4.2), but I believe it should be working with Indigo(3.7) as well.
 
 ### Prerequisites
 Since the maven integration for android apklib's isn't 100% working properly, we have a little bit of setup to do.  Download actionbarsherlock, and extract it somewhere on your disk.  We will be needing the library/ directory.  We also need ViewPagerIndicator, and we get it in the same manner.
