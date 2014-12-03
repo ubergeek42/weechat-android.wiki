@@ -12,7 +12,8 @@ Tested devices:
 * Android Emulator - Android 2.1 – Works fine.
 * Samsung / Google Galaxy Nexus – Works fine.
 * Samsung Galaxy S2 - Android 4.1.2 / 4.2.2 - Works fine.
-* Sony Xperia Z1 compact - Android 4.4.4 (Cyanogen) - Works fine
+* Sony Xperia Z1 compact - Android 4.4.4 (Cyanogen) - Works fine.
+* LG G Pro - Android 4.4.2 - Works fine.
 
 ## Configure weechat
 Since this relies on the relay plugin built into weechat, we need to configure it first.  The following is the help message for the relay plugin in 0.3.8-rc2.
