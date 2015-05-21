@@ -81,4 +81,4 @@ If you run into any problems getting this to work, please let me know.  You can 
 ### Contact info
 Email - kj@ubergeek42.com
 
-irc - nick:ubergeek42 in #weechat on freenode
+irc - nick:ubergeek42 in #weechat-android on freenode
