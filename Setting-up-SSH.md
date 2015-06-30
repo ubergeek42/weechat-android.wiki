@@ -9,3 +9,5 @@ Enter the path to an SSH private key file you copied onto your phone. You can us
 This method has the advantage that you can just remove the key from that file in case your phone gets lost or compromised. Furthermore, you can use options in the key entry to restrict permissions to what's needed for weechat-android, which is just port forwarding to your relay port. Assuming your weechat relay listens on the same host as the SSH account used is on, and the port number is 9000, you can use a line like this in `~/.ssh/authorized_keys`:
 
     no-agent-forwarding,no-X11-forwarding,permitopen="localhost:9000",command="echo 'This account can only be used for weechat'" ssh-rsa ...KEY DATA HERE...
+
+You can read more about locking down SSH on this [askubuntu answer](http://askubuntu.com/questions/48129/how-to-create-a-restricted-ssh-user-for-port-forwarding).
