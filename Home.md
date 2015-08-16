@@ -2,6 +2,8 @@
 
 [SSL Support](wiki/Using-SSL-with-Weechat) - A quick guide on configuring the connection to use ssl for encryption.
 
+[Color Schemes](wiki/Custom-Color-Schemese) - A simple guide to making your own color scheme.
+
 [Encryption with Stunnel](wiki/Setting-up-stunnel) - A quick guide on configuring the connection to use stunnel for encryption.
 
 [Setting up SSH](wiki/Setting-up-SSH) - A quick guide to configuring SSH for encrypted connections.
