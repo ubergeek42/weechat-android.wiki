@@ -1,4 +1,3 @@
-# Custom Color Schemes
 Weechat-Android supports custom color schemes. Creating your own color scheme is simple, and I'll accept PRs to include your color scheme as part of the app.
 
 ## Color Scheme Loading
