@@ -37,7 +37,7 @@ Extended terminal colors cannot be set using the properties file.
 
 While most of the time Weechat transmits color codes that are supposed to correspond directly
 to the colors themselves, some of the codes are used to retrieve color information from the
-preferences. You can append `_bg` to the option to set background color. Here's a list of options you can set and corresponding default (foreground/background) colors:
+options. You can append `_bg` to an option to set background color. Here's a list of options you can set and corresponding default (foreground/background) colors:
 
   - `separator` — not used (12/)
   - `chat` — welp.. (`DEFAULT`/`DEFAULT_BG`)
