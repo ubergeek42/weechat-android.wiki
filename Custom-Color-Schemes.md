@@ -12,7 +12,7 @@ Once you have the file in place, you can open up settings in the app and select 
 ## File Format
 Each file must conform to the java `properties` file format, which mostly means lines are `key = value` 
 pairs, blank lines are ignored, and comments must be on their own line and start with a `#`.
-Keys are case-sensitive. The file can contain the following data, all of which is optional:
+Keys are case-sensitive. Values are numbers between `0x000000` and `0xffffff` in any format parsable by java. The file can contain the following data, all of which is optional:
 
 #### Name and default colors
   - `NAME` — name of the scheme
@@ -41,7 +41,7 @@ preferences. You can append `_bg` to the option to set background color. Here's 
 
   - `separator` — not used (12/)
   - `chat` — welp.. (`DEFAULT`/`DEFAULT_BG`)
-  - `chat_time` — used to color the timestamp (`DEFAULT`/)
+  - `chat_time` — used to color the time stamp (`DEFAULT`/)
   - `chat_time_delimiters` — not used (3/)
   - `chat_prefix_error` (11/)
   - `chat_prefix_network` (13/)
