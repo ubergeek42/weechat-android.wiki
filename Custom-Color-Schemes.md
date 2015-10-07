@@ -37,44 +37,42 @@ Extended terminal colors cannot be set using the properties file.
 
 While most of the time Weechat transmits color codes that are supposed to correspond directly
 to the colors themselves, some of the codes are used to retrieve color information from the
-preferences. You can set the following options:
+preferences. You can append `_bg` to the option to set background color. Here's a list of options you can set and corresponding default (foreground/background) colors:
 
-
-|Name|Foreground|Background|Description and notes
-|:---|---:|---:|:---
-|`separator`||| not used
-|`chat`|`DEFAULT`|`DEFAULT_BG`| welp..
-|`chat_time`|`DEFAULT`|| used to color the timestamp
-|`chat_time_delimiters`|3|| not used
-|`chat_prefix_error`|11||
-|`chat_prefix_network`|13||
-|`chat_prefix_action`|15|| the `*` in `* user slaps everyone`
-|`chat_prefix_join`|2|| `-->`
-|`chat_prefix_quit`|1|| `<--`
-|`chat_prefix_more`|5|| the `+` that appears after truncated nickname
-|`chat_prefix_suffix`|10||
-|`chat_buffer`|15||
-|`chat_server`|3||
-|`chat_channel`|15||
-|`chat_nick`|6||
-|`chat_nick_self`|15|| our own nick
-|`chat_nick_other`|14|| nick of the person you are talking to in private
-|`chat_host`|14||`user@host`
-|`chat_delimiters`|10|| `()`s and `[]`s around (some) nicks and hosts
-|`chat_highlight`|11|13| highlights! works nicely with colorize_lines.pl
-|`chat_read_marker`|13|| read marker line. background value is not used
-|`chat_text_found`|11|5|
-|`chat_value`|14||
-|`chat_prefix_buffer`|3||
-|`chat_tags`|9||
-|`chat_inactive_window`|8||
-|`chat_inactive_buffer`|8|| this colors “non-human lines” if the according option is set. background is ignored
-|`chat_prefix_buffer_inactive_buffer`|8||
-|`chat_nick_offline`|8||
-|`chat_nick_offline_highlight`|`DEFAULT`||
-|`chat_nick_prefix`|10|| the `<` before the nick
-|`chat_nick_suffix`|10|| the `>` after the nick
-|`chat_day_change`|14||
+  - `separator` — not used (12/)
+  - `chat` — welp.. (`DEFAULT`/`DEFAULT_BG`)
+  - `chat_time` — used to color the timestamp (`DEFAULT`/)
+  - `chat_time_delimiters` — not used (3/)
+  - `chat_prefix_error` (11/)
+  - `chat_prefix_network` (13/)
+  - `chat_prefix_action` — the `*` in `* user slaps everyone` (15/)
+  - `chat_prefix_join` — `-->` (2/)
+  - `chat_prefix_quit` — `<--` (1/)
+  - `chat_prefix_more` — the `+` that appears after truncated nickname (5/)
+  - `chat_prefix_suffix` (10/)
+  - `chat_buffer` (15/)
+  - `chat_server` (3/)
+  - `chat_channel` (15/)
+  - `chat_nick` (6/)
+  - `chat_nick_self` — our own nick (15/)
+  - `chat_nick_other` — nick of the person you are talking to in private (14/)
+  - `chat_host` — color of `user@host` (14/)
+  - `chat_delimiters` —  `()`s and `[]`s around (some) nicks and hosts (10/)
+  - `chat_highlight` — highlights! works nicely with colorize_lines.pl (11/13)
+  - `chat_read_marker` — read marker line. background value is not used (13/)
+  - `chat_text_found` (11/5)
+  - `chat_value` (14/)
+  - `chat_prefix_buffer` (3/)
+  - `chat_tags` (9/)
+  - `chat_inactive_window` (8/)
+  - `chat_inactive_buffer` — this colors “non-human lines” if the according option is set. background is ignored (8/)
+  - `chat_prefix_buffer_inactive_buffer` (8/)
+  - `chat_nick_offline` (8/)
+  - `chat_nick_offline_highlight` (`DEFAULT`/8)
+  - `chat_nick_prefix` — the `<` before the nick (10/)
+  - `chat_nick_suffix` — the `>` after the nick (10/)
+  - `emphasis` (11/13) (for some reason this is `emphasized` in `/iset`)
+  - `chat_day_change` (14/)
 
 The list of options roughly corresponds to the list you get when you do `/iset color.chat` in Weechat.
 
