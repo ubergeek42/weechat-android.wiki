@@ -4,6 +4,8 @@ Just enter your ssh password in the "SSH tunnel settings". Note however this con
 
 # Using a key file
 
+Note: Due to the ssh-library used, ED25519-Keys will not work. RSA works.
+
 Enter the path to an SSH private key file you copied onto your phone. You can use a passphrase to "protect" this key, but as the passphrase is stored on the same device, this does not add much security. The public key corresponding to the referenced private key file must be added to the server's `~/.ssh/authorized_keys` file.
 
 This method has the advantage that you can just remove the phone's public key from the server's authorized_keys file in case your phone gets lost or compromised. Furthermore, you can use options in the authorized_keys file entry to restrict permissions to only what's needed for weechat-android, which is just port forwarding to your relay port. Assuming your weechat relay listens on the same host as the SSH server is on, and the relay port number is 9000, you can use a line like this in `~/.ssh/authorized_keys`:
