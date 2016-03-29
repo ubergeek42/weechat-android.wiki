@@ -1,8 +1,22 @@
-# Via password
+# Weechat-android settings
+
+Here, we will assume that your relay is set on _example.com_ on port _relayPort_.
+
+The correct settings are then:
+* Relay host: localhost
+* Relay port: _relayPort_
+* Relay password: your relay password, if you set one. This is _not_ your SSH password.
+* Connection type: SSH tunnel
+* SSH host: _example.com_
+* SSH username: the server user corresponding to your password/RSA key 
+
+# SSH authentication methods
+
+## Via password
 
 Just enter your ssh password in the "SSH tunnel settings". Note however this configuration is not recommendable from a security perspective: if you lose your phone, your SSH password is exposed and can be used to log into the account on the server. See below for more secure alternatives.
 
-# Using a key file
+## Using a key file
 
 Note: Due to the ssh-library used, ED25519-Keys will not work. RSA works.
 
@@ -13,3 +27,7 @@ This method has the advantage that you can just remove the phone's public key fr
     no-agent-forwarding,no-X11-forwarding,permitopen="localhost:9000",command="echo 'This account can only be used for weechat relays'" ssh-rsa ...KEY DATA HERE...
 
 You can read more about locking down SSH on this [askubuntu answer](http://askubuntu.com/questions/48129/how-to-create-a-restricted-ssh-user-for-port-forwarding).
+
+# Troubleshooting
+
+If you use, on your weechat relay, a bind_address set to 127.0.0.1, you could end up with a "Wrong password" error upon connection. In this case, check whether your server uses IPv4 or IPv6 internally: ::1 (the equivalent for 127.0.0.1 in IPv6) could end up being rejected.
