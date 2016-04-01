@@ -6,11 +6,9 @@ You need to get the code first before you can do anything.  Clone it from here:
 ## Building with gradle
 If you don't want to use eclipse, or want to automate the build process, you can use gradle.(This is how the official releases are created.)
 
-For this you need to download the Android SDK from here: https://developer.android.com/sdk/index.html (the one without ADT is enough). Extract the zip and run:
+For this you need to download the Android SDK from here: https://developer.android.com/sdk/index.html (the one without ADT is enough). Extract the zip and run the below to install the dependencies.
 
-    $ ./android-sdk-linux/tools/android
-
-And select Android SDK Build-tools 19.1 and Android Support Repository in addition to the defaults.
+    $ ./android-sdk-linux/tools/android update sdk --no-ui -a --filter build-tools-22.0.1,android-23,extra-android-support,extra-google-m2repository,extra-android-m2repository
 
 ### Compiling the code
 All you should need to do is run something like:
