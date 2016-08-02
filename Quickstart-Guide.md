@@ -17,6 +17,7 @@ Tested devices:
 * LG G3 - Android 5.0 (stock) - Works fine.
 * Motorola Moto E (2nd) Android 5.0/5.1/6.0 - Works fine.
 * Samsung Galaxy Ace II Trend (GT-S7560M) - Android 4.3.1 (CM10.2, kernel 3.0.60) - Works fine.
+* Motorola Moto G Android 5.1.1 (CM12.1, kernel 3.4.42) - Works fine.
 
 ## Configure weechat
 Since this relies on the relay plugin built into weechat, we need to configure it first.  The following is the help message for the relay plugin in 0.3.8-rc2.
