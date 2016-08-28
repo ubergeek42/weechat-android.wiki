@@ -12,6 +12,10 @@ Now in weechat, run the command, and verify the response:
     /relay sslcertkey
     relay: SSL certificate and key have been set
 
+Set a password for your relay:
+
+   /set relay.network.password your_strong_password_here
+
 Add an ssl listener for the relay plugin:
 
     /relay add ssl.weechat 9001
