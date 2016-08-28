@@ -14,7 +14,7 @@ Now in weechat, run the command, and verify the response:
 
 Set a password for your relay:
 
-   /set relay.network.password your_strong_password_here
+    /set relay.network.password your_strong_password_here
 
 Add an ssl listener for the relay plugin:
 
