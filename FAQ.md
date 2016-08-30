@@ -25,7 +25,7 @@ You can customize the date (see http://strftime.org/) if you want or add colors 
 Samsung phones running Android 6 (marshmallow), including the Galaxy S7 and S7 Edge, will randomly disconnect when the device is set to the first level of power save and the screen is off.  This issue causes alerts to not be received.
 
 To avoid this problem, 3 settings are needed:
-1) settings/battery/power saving mode/restrict all background data=off
-2) settings/battery/app power saving/detail/weechat=turned off 
-3) settings/applications/application manager/weechat/battery/optimize battery usage=don't optimize
+* settings/battery/power saving mode/restrict all background data=off
+* settings/battery/app power saving/detail/weechat=turned off 
+* settings/applications/application manager/weechat/battery/optimize battery usage=don't optimize
 App power saving can be left on for other applications.
