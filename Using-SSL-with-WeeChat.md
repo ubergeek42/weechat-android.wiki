@@ -18,7 +18,7 @@ $ cd ~/.weechat/ssl
 
 There are two scenarios.
 
-- If you connect connection host to a **domain name**, such as `example.org`, run the following:
+- If you set the connection host to a **domain name**, such as `example.org`, run the following:
 ```shell
 $ export HOSTNAME=example.org  # change this to the domain name of the server running WeeChat
 $ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem \
