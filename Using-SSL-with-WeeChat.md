@@ -11,15 +11,25 @@ First you will need a certificate for WeeChat to use. There are multiple ways to
 
 By default this file should be `~/.weechat/ssl/relay.pem`
 
-Create it with the following commands:
-
 ```shell
 $ mkdir -p ~/.weechat/ssl
 $ cd ~/.weechat/ssl
-$ export MYIP=1.2.3.4  # change this to the IP of the server running WeeChat
+```
+
+There are two scenarios.
+
+- If you connect connection host to a **domain name**, such as `example.org`, run the following:
+```shell
+$ export HOSTNAME=example.org  # change this to the domain name of the server running WeeChat
 $ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem \
-    -subj "/C=US/O=Whatever/CN=example.org" \
-    -config <(cat /etc/ssl/openssl.cnf <(printf "\n[v3_ca]\nsubjectAltName = @alternate_names\n[alternate_names]\nIP.1 = \${ENV::MYIP}")) \
+    -subj "/O=weechat/CN=$HOSTNAME" -days 365 -out relay.pem
+```
+- If you set the connection host to a plain **IP address**, such as `192.168.1.2`, run the following:
+```shell
+$ export IP=192.168.1.2  # change this to the IP of the server running WeeChat
+$ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem \
+    -subj "/O=weechat/CN=my-weechat" \
+    -config <(cat /etc/ssl/openssl.cnf <(printf "\n[v3_ca]\nsubjectAltName = @alternate_names\n[alternate_names]\nIP.1 = \${ENV::IP}")) \
     -days 365 -out relay.pem
 ```
 
