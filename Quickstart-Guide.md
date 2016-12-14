@@ -19,7 +19,7 @@ Tested devices:
 * Samsung Galaxy Ace II Trend (GT-S7560M) - Android 4.3.1 (CM10.2, kernel 3.0.60) - Works fine.
 * Motorola Moto G Android 5.1.1 (CM12.1, kernel 3.4.42) - Works fine.
 * Motorola Moto X Play Android 6.0.1 - Works fine.
-* OnePlus X - Android 6.0.1(OxygenOS 3.1.4) - Works fine.
+* OnePlus X - Android 6.0.1 (OxygenOS 3.1.4) - Works fine.
 
 ## Configure weechat
 Since this relies on the relay plugin built into weechat, we need to configure it first.  The following is the help message for the relay plugin in 0.3.8-rc2.
