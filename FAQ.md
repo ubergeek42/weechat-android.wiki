@@ -16,7 +16,7 @@ Relay is supposed to generate that message itself. Weechat-Android doesn't, but 
 
     /set weechat.look.day_change off
     /alias add allhuman /allchan $*;/allpv $*
-    /trigger addreplace date-change signal day_changed "" "" "/allhuman /eval /print --\t${date:%A, %B %d}"
+    /trigger addreplace date-change signal day_changed "" "" "/allhuman /eval /print \--\t${date:%a, %d %b %Y}"
 
 You can customize the date (see http://strftime.org/) if you want or add colors (e.g. `${color:240}`)
 
