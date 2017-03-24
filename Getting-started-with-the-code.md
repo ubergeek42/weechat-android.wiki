@@ -6,14 +6,15 @@ You need to get the code first before you can do anything.  Clone it from here:
 ## Building with gradle
 If you don't want to use eclipse, or want to automate the build process, you can use gradle.(This is how the official releases are created.)
 
-For this you need to download the Android SDK from here: https://developer.android.com/sdk/index.html (the one without ADT is enough). Extract the zip and run the below to install the dependencies.
+For this you need to download the Android SDK from here: https://developer.android.com/sdk/index.html (the one without ADT is enough). Extract the zip to a directory named `android-sdk-linux` with `tools` as a subdirectory and run the below to install the dependencies:
 
-    $ ./android-sdk-linux/tools/android update sdk --no-ui -a --filter build-tools-22.0.1,android-23,extra-android-support,extra-google-m2repository,extra-android-m2repository
+    $ export ANDROID_HOME=/path/to/android-sdk-linux
+    $ ./android-sdk-linux/tools/android update sdk --no-ui -a --filter build-tools-25.0.2,platform-tools,android-23,extra-android-support,extra-google-m2repository,extra-android-m2repository
 
 ### Compiling the code
 All you should need to do is run something like:
 
-    $ ANDROID_HOME=/path/to/android-sdk-linux/ ./gradlew
+    $ ./gradlew
 
 Which will produce an `weechat-android-debug.apk` file in `weechat-android/build/outputs/apk/`
 
