@@ -61,7 +61,7 @@ Now that it is listening, we should set a password for it, replacing "your-secre
 
     /set relay.network.password "your-secret-password"
 
-###A note about firewalls
+### A note about firewalls
 Since weechat is now listening for connections on port 8001, you need to make sure your firewall is setup to allow that port.  If you are behind a router you will need to configure port forwarding.  This is beyond the scope of this guide however.
 
 ## Install the android application
@@ -81,7 +81,7 @@ You may wish to change some of the other preferences at this time as well.  Once
 ## Final Thoughts
 I hope this application can be useful for you, I use it almost daily for keeping up with conversations from my phone.  If you have any feature requests or bug reports, please feel free to email me or create an issue on github.
 
-###Troubleshooting
+### Troubleshooting
 If you run into any problems getting this to work, please let me know.  You can create an issue on github, send me an email, or join me on irc(See below for details)
 
 ### Contact info
