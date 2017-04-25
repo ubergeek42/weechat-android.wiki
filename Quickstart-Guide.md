@@ -13,6 +13,8 @@ Tested devices:
 * Samsung / Google Galaxy Nexus – Works fine.
 * Samsung Galaxy S2 - Android 4.1.2 / 4.2.2 - Works fine.
 * Sony Xperia Z1 compact - Android 4.4.4 (Cyanogen) - Works fine.
+* Sony Xperia Z3 compact - Android 5.1.1 (Cyanogen) - Works fine.
+* Sony Xperia Z5 compact - Android 7.0 - Wokrks fine.
 * LG G Pro - Android 4.4.2 - Works fine.
 * LG G3 - Android 5.0 (stock) - Works fine.
 * Motorola Moto E (2nd) Android 5.0/5.1/6.0 - Works fine.
