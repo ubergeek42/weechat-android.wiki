@@ -18,7 +18,7 @@ All you should need to do is run something like:
 
 Which will produce an `weechat-android-debug.apk` file in `weechat-android/build/outputs/apk/`
 
-##Building and using Eclipse
+## Building and using Eclipse
 Eclipse is a lot more useful than running maven from the command line, and since it is one of the more popular IDE's for java development I've included the steps below to get it working.  These were tested with Eclipse Juno(4.2), but I believe it should be working with Indigo(3.7) as well.
 
 ### Prerequisites
