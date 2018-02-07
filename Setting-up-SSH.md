@@ -26,7 +26,7 @@ This method has the advantage that you can just remove the phone's public key fr
 
     no-agent-forwarding,no-X11-forwarding,permitopen="localhost:9000",command="echo 'This account can only be used for weechat relays'" ssh-rsa ...KEY DATA HERE...
 
-You can read more about locking down SSH on this [askubuntu answer](http://askubuntu.com/questions/48129/how-to-create-a-restricted-ssh-user-for-port-forwarding).
+Note that the hostname or IP specified for "permitopen" must be exactly the same as the relay host in weechat-android; the above line will allow you to connect only to "localhost" (not "127.0.0.1"). You can read more about locking down SSH on this [askubuntu answer](http://askubuntu.com/questions/48129/how-to-create-a-restricted-ssh-user-for-port-forwarding).
 
 # Troubleshooting
 
