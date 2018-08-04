@@ -21,8 +21,10 @@ There are two scenarios.
 - If you set the connection host to a **domain name**, such as `example.org`, run the following:
 ```shell
 $ export HOSTNAME=example.org  # change this to the domain name of the server running WeeChat
-$ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem \
-    -subj "/O=weechat/CN=$HOSTNAME" -days 365 -out relay.pem
+$ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_env \
+    -subj "/O=weechat/CN=$HOSTNAME" \
+    -config <(cat /etc/ssl/openssl.cnf <(printf "\n[ san_env ]\nsubjectAltName=DNS:\${ENV::HOSTNAME}")) \
+    -days 365 -out relay.pem
 ```
 - If you set the connection host to a plain **IP address**, such as `192.168.1.2`, run the following:
 ```shell
@@ -60,8 +62,8 @@ Upon the first connection, if your certificate is self-signed, you will be greet
 
 ## Troubleshooting
 
-##### When connecting, I obtain the error “Cannot verify hostname: (something)”
-It means your certificate contains the wrong *Common Name* (CN). You should generate a new certificate with the correct *Common Name*. If your relay host is a raw IP address, rather than a domain name, ensure you generate your self-signed certificate using the code stub above, with the right `MYIP` variable.
+##### When connecting, I see the error “Invalid hostname”
+This means your certificate does not have a matching *Subject Alternative Name*, which tells the client the hostname or IP of the server that it is meant for. If you see this error, it means that you likely got the hostname or IP address wrong when generating the certificate, and it doesn't match the server that you're connecting to. This wiki used to recommend only specifying the *CN (Common Name)* of the server, which is a deprecated method and support has been removed from recent versions of Android.
 
 ***
 
