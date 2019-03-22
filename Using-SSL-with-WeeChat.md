@@ -26,6 +26,21 @@ $ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_en
     -config <(cat /etc/ssl/openssl.cnf <(printf "\n[ san_env ]\nsubjectAltName=DNS:\${ENV::HOSTNAME}")) \
     -days 365 -out relay.pem
 ```
+The above version will only work in Bash due to the use of `<()`.  
+This version is portable.
+```shell
+export HOSTNAME=example.org # change this to the domain name of the server running WeeChat
+tempfile="$(mktemp)"
+cat /etc/ssl/openssl.cnf > "${tempfile}"
+printf '%b' "\\n[ san_env ]\\nsubjectAltName=DNS:\${ENV::HOSTNAME}" >> "${tempfile}"
+/usr/bin/openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_env \
+ -subj "/O=weechat/CN=${HOSTNAME}" \
+ -config "${tempfile}" \
+ -days 365 -out relay.pem
+ rm "${tempfile}"
+ 
+```
+
 - If you set the connection host to a plain **IP address**, such as `192.168.1.2`, run the following:
 ```shell
 $ export IP=192.168.1.2  # change this to the IP of the server running WeeChat
