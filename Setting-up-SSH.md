@@ -31,3 +31,5 @@ Note that the hostname or IP specified for "permitopen" must be exactly the same
 # Troubleshooting
 
 If you use, on your weechat relay, a bind_address set to 127.0.0.1, you could end up with a "Wrong password" error upon connection. In this case, check whether your server uses IPv4 or IPv6 internally: ::1 (the equivalent for 127.0.0.1 in IPv6) could end up being rejected.
+
+If Weechat-Android complains about the format of the key, and particularly if `openssl rsa -text -noout -in keyfile` says that is in unable to load private key, you can try running `ssh-keygen -p -m PEM -f keyfile`, which will somehow convert it to a more common format.
