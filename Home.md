@@ -1,13 +1,12 @@
-[Quickstart](wiki/Quickstart-Guide) - A quick introduction to setting up weechat and installing the app.
+[[Quickstart Guide]]: A quick introduction to setting up WeeChat and installing the app.
 
-[SSL Support](wiki/Using-SSL-with-Weechat) - A quick guide on configuring the connection to use ssl for encryption.
+[[Using SSL with Weechat]]: A quick guide on configuring the connection to use SSL for encryption.
 
-[Color Schemes](wiki/Custom-Color-Schemes) - A simple guide to making your own color scheme.
+[[Setting up SSH]]: A quick guide to configuring SSH for encrypted connections.
 
-[Encryption with Stunnel](wiki/Setting-up-stunnel) - A quick guide on configuring the connection to use stunnel for encryption.
+[[Color Schemes|Custom-Color-Schemes]]: A guide to making your own color scheme.
 
-[Setting up SSH](wiki/Setting-up-SSH) - A quick guide to configuring SSH for encrypted connections.
 
-[Quickstart to coding guide](wiki/Getting-started-with-the-code) - A basic introduction to cloning the code, and setting it up in eclipse so you  can begin hacking on it.
+[[Getting started with the code]]: A basic introduction to the wonderful world of contributing to Weechat-Android.
 
-[FAQ](wiki/FAQ) - more tips and tricks.
+[[FAQ]]: more tips and tricks.
