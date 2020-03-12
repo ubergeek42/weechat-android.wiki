@@ -29,3 +29,7 @@ To avoid this problem, 3 settings are needed:
 * settings/battery/app power saving/detail/weechat=turned off 
 * settings/applications/application manager/weechat/battery/optimize battery usage=don't optimize
 App power saving can be left on for other applications.
+
+##### I can't connect from home, but can connect from work/using cellular data!
+
+It's likely that you are connecting to your external ip/host, but your router doesn't forward it to the device on your home network. You must enable [hairpinning (or NAT loopback)](https://en.wikipedia.org/wiki/Hairpinning) on your router. Some routers don't support it all, in which case you might want to run your own DNS service that resolves your server's hostname to a local address.
