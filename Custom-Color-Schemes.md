@@ -1,46 +1,47 @@
-Weechat-Android supports custom color schemes. Creating your own color scheme is simple, and I'll accept PRs to include your color scheme as part of the app.
+Weechat-Android supports custom color schemes that modify WeeChat colors as well
+as some UI colors. Please take a look at the [bundled color 
+schemes](https://github.com/ubergeek42/weechat-android/tree/master/app/src/main/assets)
+for an example.
 
-## Color Scheme Loading
-Each color scheme is defined in it's own file, which must be named `[anything_you_want]theme.properties`. 
-If it doesn't end in `theme.properties`, it won't be available to pick. 
-These theme files should be placed in your `External Storage Directory`'s subfolder named weechat. 
-On Nexus 5 this is `/mnt/sdcard/weechat`, on Moto G this is `/storage/emulated/0/weechat`.
-The settings screen of the app will tell you where it's looking for the color schemes. 
-Once you have the file in place, you can open up settings in the app and select your new scheme.
+*Note: color scheme file format changed slightly in version 0.14.*
 
-## File Format
-Each file must conform to the java `properties` file format, which mostly means lines are `key = value` 
-pairs, blank lines are ignored, and comments must be on their own line and start with a `#`.
-Keys are case-sensitive. Values are numbers between `0x000000` and `0xffffff` in any format parsable by java. The file can contain the following data, all of which is optional:
+### Color scheme loading
+Color schemes are defined using text file. The file *must* end in 
+`theme.properties` and placed in a folder named `weechat` in your External 
+Storage, usually `/storage/emulated/0/weechat`. You can check the exact location
+in `Settings` → `Theme`. Once the file is there, it should be available in the 
+list of color schemes.
 
-#### Name and default colors
-  - `NAME` — name of the scheme
-  - `DEFAULT` — color of the text if it's not otherwise colored (default: `color7`)
-  - `DEFAULT_BG` — background color of the whole chat area (default: `color0`)
+### File format
+Each file must conform to the java `properties` file format, which mostly means 
+that lines are `key = value` pairs, blank lines are ignored, and comments are on
+their own line and start with a `#`. Values are numbers between `0x000000` and `0xffffff` in
+any format parsable by java. Most of the data is optional. The app understands 
+the following keys:
 
-#### Basic terminal colors
+* #### Name and main colors
 
-Basic terminal colors are set using keys `color0` .. `color15`.
-The default values are:
+  - `name` — name of the scheme
+  - `default` — color of the text if it's not otherwise colored (default: `color7`)
+  - `default_bg` — background color of the chat area (default: `color0`)
+  - `primary` — primary UI color. used to color toolbars, menus, etc
+  - `primary_dark` — if the Android version allows it, used to color status bar 
+  and navigation bar. The app will try to set the color of the foreground items
+  (Back/Home buttons, Wifi indicator, etc) automatically, but earlier Android
+  versions don't allow it. In this case, only dark colors can be used.
 
-     0. Black       1. Light Red      2. Light Green  3. Light Yellow (Brown)
-     4. Light Blue  5. Light Magenta  6. Light Cyan   7. Light Gray
-     8. Gray        9. Red           10. Green       11. Yellow
-    12. Blue       13. Magenta       14. Cyan        15. White
-    
-#### Extended terminal colors
+* #### WeeChat option colors
 
-Extended terminal colors cannot be set using the properties file.
+  WeeChat sends the app colors in two ways. One is an explicit terminal color
+  code, and another is an option name. In the latter case, it's up to
+  Weechat-Android to decide which color to use. You can specify colors for the 
+  following options, as well as background colors, where applicable (e.g. 
+  `chat_highlight_bg`):
 
-#### Weechat options
-
-While most of the time Weechat transmits color codes that are supposed to correspond directly
-to the colors themselves, some of the codes are used to retrieve color information from the
-options. You can append `_bg` to an option to set background color. Here's a list of options you can set and corresponding default (foreground/background) colors:
 
   - `separator` — not used (12/)
-  - `chat` — welp.. (`DEFAULT`/`DEFAULT_BG`)
-  - `chat_time` — used to color the time stamp (`DEFAULT`/)
+  - `chat` — welp.. (`default`/`default_bg`)
+  - `chat_time` — used to color the time stamp (`default`/)
   - `chat_time_delimiters` — not used (3/)
   - `chat_prefix_error` (11/)
   - `chat_prefix_network` (13/)
@@ -67,39 +68,29 @@ options. You can append `_bg` to an option to set background color. Here's a lis
   - `chat_inactive_buffer` — this colors “non-human lines” if the according option is set. background is ignored (8/)
   - `chat_prefix_buffer_inactive_buffer` (8/)
   - `chat_nick_offline` (8/)
-  - `chat_nick_offline_highlight` (`DEFAULT`/8)
+  - `chat_nick_offline_highlight` (`default`/8)
   - `chat_nick_prefix` — the `<` before the nick (10/)
   - `chat_nick_suffix` — the `>` after the nick (10/)
   - `emphasis` (11/13) (for some reason this is `emphasized` in `/iset`)
   - `chat_day_change` (14/)
 
-The list of options roughly corresponds to the list you get when you do `/iset color.chat` in Weechat.
+  In paretheses given are the default terminal colors that are used when the 
+  color scheme doesn't set the color for the option.
 
-## Examples
+* #### Terminal color redefinitions
 
-```Properties
-# hello this is my cute theme
-NAME = Such theme
+  Terminal colors, whether received directly from WeeChat, or when using the 
+  default option colors, can be redefined using keys from
 
-# 0f1315 is the color of the default background of status line
-# default color of the text remains color7, light gray
-DEFAULT_BG = 0x0f1315
+  - `color0`, `color0_bg` to
+  - `color255`, `color255_bg`.
 
-# let's color every bit of mostly useless information as 3b3f42!
-chat_time = 0x3b3f42
-chat_prefix_more = 0x3b3f42
-chat_prefix_action = 0x3b3f42
-chat_inactive_buffer = 0x3b3f42
-chat_read_marker = 0x3b3f42
+  This is especially useful when adjusting colors for the light background.
 
-# i'm using gray color in weechat for stuff like @ before nicks
-# let's translate it to 3b3f42 as well!
-color8 = 0x3b3f42
-
-# highlights are black on some kind of a reddish color i like
-chat_highlight = 0x000000
-chat_highlight_bg = 0xff5f5f
-
-```
-
-You can also refer to the existing built-in themes when creating your own, see this directory: https://github.com/ubergeek42/weechat-android/tree/master/weechat-android/src/main/assets
+  If you want to modify a lot of colors at once, it might be useful to use the
+  included [color scheme generator](https://github.com/ubergeek42/weechat-android/tree/master/app/src/main/color_scheme_generator)
+  that builds color schemes from an image that has all the palette colors. You
+  will have to edit `palettes.xcf` (a native Gimp format), extract the layers 
+  into individual files, and then compile the color schemes with 
+  `extract_from_pngs.py` (requires Python3 and Pillow). Test your colors using
+  commands generated with `generate_test.py`.
