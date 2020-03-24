@@ -18,6 +18,14 @@ There's a dubious module `cats` that does the logging. In dev/release builds, it
 #### Making dev/release builds
 Dev and release builds are necessary to see if the will work in a non-debug environment. In this builds, some code doesn't run, and some of it is stripped away by ProGuard. You will need to sign the app to make dev/release builds. Please see the instructions on how to do it in `gradle.properties` in the root folder.
 
+#### Releasing new versions
+To release a new version, one must:
+* Bump `versionCode` in gradle to any number higher than the previous;
+* Update `versionName` to a new version string. Versions such as `0.14` are major releases, `0.14.1` are bugfixes and versions such as `0.15-alpha1` are prereleases;
+* Tag the release with an [*annotated*](https://stackoverflow.com/questions/11514075) tag named like `v0.14`—don't forget [to push it](https://stackoverflow.com/questions/5195859) to upstream!
+
+Note that in order for F-Droid [to pick up](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.ubergeek42.WeechatAndroid.yml) new releases, a new `versionCode` and a tag are necessary.
+
 ### Translating
 Android Studio includes a built-in tool to facilitate translating apps into other languages. If you want to translate but are unwilling to use that, please see us on the IRC channel so we can arrange something.
 
