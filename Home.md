@@ -2,6 +2,8 @@
 
 [[Using SSL with Weechat]]: A quick guide on configuring the connection to use SSL for encryption.
 
+[[Client certificates]]: A guide to generating and using client certificates to authenticate yourself.
+
 [[Setting up SSH]]: A quick guide to configuring SSH for encrypted connections.
 
 [[Color Schemes|Custom-Color-Schemes]]: A guide to making your own color scheme.
