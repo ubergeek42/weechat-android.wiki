@@ -1,102 +1,66 @@
-This guide will show you how to set up your relay connections to be encrypted 
-using SSL.
+You can use TLS to securely connect to WeeChat directly, or you connect through your web server using WebSockets. In both cases the TLS part of the connection is configruted in a similar way.
 
-### Configuring WeeChat
+Usually you will want to obtain a certificate through [Let's Encrypt](https://letsencrypt.org/) or another provider. This will get you a certificate that is trusted by your Android. This is out of scope of this tutorial. You can also generate a certificate yourself.
 
-First you will need a certificate for WeeChat to use. There are multiple ways to
-obtain a certificate:
+### Generating a self-signed certificate
 
-* You could use [Let's Encrypt](https://letsencrypt.org/) or another 
-certificate provider that can deliver certificates trusted by your Android 
-system by default.
+While Weechat-Android allows using self-signed certificates (or certificates with untrusted root), these certificates should otherwise be valid. Note that modern Android does not support validating hostnames through Common Name (CN); Subject Alternative Name (SAN) must be used instead.
 
-* You can create a self-signed certificate. It will not be trusted by 
-Android, but you will be able to whitelist it within Weechat-Android.
+* If you want to make a self-signed certificate for a domain name, such as `example.com`, that is valid for a year, you can run the following:
 
-#### Making a self-signed certificate
+    ```bash
+    export HOSTNAME=example.org
+    openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_env \
+        -subj "/O=WeeChat/CN=$HOSTNAME" \
+        -config <(cat /etc/ssl/openssl.cnf <(printf "\n[ san_env ]\nsubjectAltName=DNS:\${ENV::HOSTNAME}")) \
+        -days 365 -out relay.pem
+    ```
 
-By default this file should be `~/.weechat/ssl/relay.pem`
+    <details>
+        <summary>Portable version</summary>
 
-```shell
-$ mkdir -p ~/.weechat/ssl
-$ cd ~/.weechat/ssl
-```
+    This version does not require bash's `<()` construct:
 
-There are two scenarios.
+    ```sh
+    export HOSTNAME=example.org
+    tempfile="$(mktemp)"
+    cat /etc/ssl/openssl.cnf > "${tempfile}"
+    printf '%b' "\\n[ san_env ]\\nsubjectAltName=DNS:\${ENV::HOSTNAME}" >> "${tempfile}"
+    /usr/bin/openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_env \
+        -subj "/O=weechat/CN=${HOSTNAME}" \
+        -config "${tempfile}" \
+        -days 365 -out relay.pem
+        rm "${tempfile}"
+    ```
+    </details>
 
-* If you set the connection host to a **domain name**, such as `example.org`, 
-  run the following:
-  
-  ```shell
-  $ export HOSTNAME=example.org  # change this to the domain name of the server running WeeChat
-  $ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_env \
-      -subj "/O=weechat/CN=$HOSTNAME" \
-      -config <(cat /etc/ssl/openssl.cnf <(printf "\n[ san_env ]\nsubjectAltName=DNS:\${ENV::HOSTNAME}")) \
-      -days 365 -out relay.pem
-  ```
-  
-  The above version will only work in Bash due to the use of `<()`. This version
-  is portable:
+* If you set the connection host to a plain IP address, such as 192.168.1.2, run the following:
 
-  ```shell
-  export HOSTNAME=example.org # change this to the domain name of the server running WeeChat
-  tempfile="$(mktemp)"
-  cat /etc/ssl/openssl.cnf > "${tempfile}"
-  printf '%b' "\\n[ san_env ]\\nsubjectAltName=DNS:\${ENV::HOSTNAME}" >> "${tempfile}"
-  /usr/bin/openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem -extensions san_env \
-   -subj "/O=weechat/CN=${HOSTNAME}" \
-   -config "${tempfile}" \
-   -days 365 -out relay.pem
-   rm "${tempfile}"
-   
-  ```
+    ```bash
+    export IP=192.168.1.2
+    openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem \
+        -subj "/O=weechat/CN=my-weechat" \
+        -config <(cat /etc/ssl/openssl.cnf <(printf "\n[v3_ca]\nsubjectAltName = @alternate_names\n[alternate_names]\nIP.1 = \${ENV::IP}")) \
+        -days 365 -out relay.pem
+    ```
 
-* If you set the connection host to a plain **IP address**, such as `192.168.1.2`, run the following:
+### Installing certificate
 
-  ```shell
-  $ export IP=192.168.1.2  # change this to the IP of the server running WeeChat
-  $ openssl req -x509 -nodes -newkey rsa:2048 -keyout relay.pem \
-      -subj "/O=weechat/CN=my-weechat" \
-      -config <(cat /etc/ssl/openssl.cnf <(printf "\n[v3_ca]\nsubjectAltName = @alternate_names\n[alternate_names]\nIP.1 = \${ENV::IP}")) \
-      -days 365 -out relay.pem
-  ```
+Put the resulting `relay.pem` into `~/.weechat/ssl/`. If you obtained the certificate from a provider, you may want to put the certificate chain and your private key together:
+    
+    mkdir -p ~/.weechat/ssl
+    cat /etc/letsencrypt/live/example.com/{fullchain,privkey}.pem > ~/.weechat/ssl/relay.pem
 
-#### Installing the certificate
-
-Now that the certificate file `relay.pem` is in `~/.weechat/ssl/`, in WeeChat,
-reload it certificate, and verify the response:
-
-    /relay sslcertkey
-    relay: SSL certificate and key have been set
-
-If you get the warning “SSL certificate/key found”, your certificate is invalid.
-Double-check if the file exists and is valid.
-
-Set a password for your relay:
+In WeeChat, set a password for your relay (consider using the `secure` module!), verify that the certificate has been set, and start listening for incoming SSL connections:
 
     /set relay.network.password your_strong_password_here
-
-Add an SSL listener for the relay plugin:
-
+    /relay sslcertkey
     /relay add ssl.weechat 9001
 
-### Configure Weechat-Android
+### Configuring client
 
-Under `Connection` set the `Connection type` to `Weechat SSL`.  Make sure the
-settings `Relay host`, `Relay port`, and `Relay password` are correct.
+Set your connection type to WeeChat SSL or WebSocket SSL and set the port the one configured for `ssl.weechat`.
 
-Upon the first connection, if your certificate is self-signed, you will be
-greeted with an `Untrusted certificate` dialog, from which you can accept (trust) it.
+If your server is using a self-signed certificate, Weechat-Android will ask you if you trust that certificate upon seeing it for the first time. You can also get the app to ask the same about certificates obtained from a provider by ticking the “Require certificate pins” option. You can accept/pin any certificate in the certificate chain; the pinned certificate will be trusted until it expires, and any certificates that are signed by it will also be trusted.
 
-### Troubleshooting
-
-##### When connecting, I see the error “Invalid hostname”
-This means your certificate does not have a matching *Subject Alternative Name*,
-which tells the client the hostname or IP of the server that it is meant for. If
-you see this error, it means that you likely got the hostname or IP address 
-wrong when generating the certificate, and it doesn't match the server that 
-you're connecting to. This wiki used to recommend only specifying the 
-`CN (Common Name)` of the server, which is a deprecated method and support has
-been removed from recent versions of Android.
-
-See also: http://dev.weechat.org/post/2012/07/27/SSL-in-Relay-plugin
+In addition, you can also use [a client certificate](https://github.com/ubergeek42/weechat-android/wiki/Client-certificates) to authenticate yourself.
