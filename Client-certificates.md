@@ -30,7 +30,7 @@ The last command will ask you to enter an “Export Password”, and this is the
 
 Tap on Connection → SSL settngs → Client certificate, enter the above mentioned Export Password, if any, and open or paste the file. If you see “Certificate stored inside security hardware”, you're good to go.
 
-#### Configuring server
+#### Configuring server: nginx
 
 As WeeChat doesn't support client certificates by itself, you will have to tunnel the connection through something that does. One of the option is to use a web server such as nginx.
 
@@ -43,6 +43,8 @@ server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
     server_name secure.your.website;
+    ssl_certificate         /etc/letsencrypt/live/your.website/fullchain.pem;
+    ssl_certificate_key     /etc/letsencrypt/live/your.website/privkey.pem;
     ...
 
     # require a valid client certificate
@@ -55,4 +57,20 @@ server {
         proxy_pass http://127.0.0.1:9000/weechat;
         ...
     }
+```
+
+#### Configuring server: stunnel
+
+An easier option perhaps would be to use [stunnel](https://www.stunnel.org/) to wrap an unencrypted weechat relay connection. The configuration might look like this, using the same files as above, and a relay that is using an Unix socket created with `/relay add unix.weechat %h/relay_socket`:
+
+```ini
+[weechat]
+accept = 9007
+connect = /home/user/.weechat/relay_socket
+cert = /etc/letsencrypt/live/your.website/fullchain.pem
+key = /etc/letsencrypt/live/your.website/privkey.pem
+CAfile = /etc/nginx/client-certs/ca.crt
+
+; limiting SSL version to 1.3 requires Android 10
+sslVersion = TLSv1.3
 ```
