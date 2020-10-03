@@ -61,7 +61,7 @@ server {
 
 #### Configuring server: stunnel
 
-An easier option perhaps would be to use [stunnel](https://www.stunnel.org/) to wrap an unencrypted weechat relay connection. The configuration might look like this, using the same files as above, and a relay that is using an Unix socket created with `/relay add unix.weechat %h/relay_socket`:
+An easier option perhaps would be to use [stunnel](https://www.stunnel.org/static/stunnel.html) to wrap an unencrypted weechat relay connection. The configuration for a relay that is using an unix socket created with `/relay add unix.weechat %h/relay_socket` might look like this:
 
 ```ini
 [weechat]
@@ -69,7 +69,12 @@ accept = 9007
 connect = /home/user/.weechat/relay_socket
 cert = /etc/letsencrypt/live/your.website/fullchain.pem
 key = /etc/letsencrypt/live/your.website/privkey.pem
+
+; our generated certificate authority, same as in the above example
 CAfile = /etc/nginx/client-certs/ca.crt
+
+; verify the peer certificate chain starting from the root CA
+verifyChain = yes
 
 ; limiting SSL version to 1.3 requires Android 10
 sslVersion = TLSv1.3
