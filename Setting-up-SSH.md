@@ -4,13 +4,17 @@ You can use either a password-based or a key-based authentication. If using a ke
 
 ### Configuring client
 
-Set your connection type to SSH tunnel and set all options in SSH tunnel settings to match your server. If you see something along “EC key stored inside security hardware” when importing your private key, know that you are doing very fine! Note that you can run `$ ssh-keyscan host` on any device, as long as `host` matches your SSH host. 
+Set your connection type to SSH tunnel and set all options in SSH tunnel settings to match your server. If using keys, they should be in PEM file format, that is, they should start with `-----BEGIN <label> PRIVATE KEY-----`. The app accepts the following encrypted and unencrypted PEM formats:
+
+* OpenSSH keys (label `OPENSSH`) 
+* PKCS#1 keys (label `DSA`, `RSA`, or `EC`)
+* PKCS#8 keys (no label or `ENCRYPTED`)
 
 The “Relay” section of the configuration should reflect the point of view of your SSH server. If WeeChat is running on the same machine, set Relay host to `localhost` and port to e.g. `9000`.
 
 ### Configuring server
 
-There is no a need to any special configuration. However, if you are using a key, it's a good idea to make a separate key for Weechat-Andoid. This way, if the key is compromised, you can simply remove it from your authorized keys file. Also, it is possible to limit the capabilities of the key to only access WeeChat. For instance, try putting this into your `~/.ssh/authorized_keys`:
+There is no need for any special configuration. However, if you are using a key, it's a good idea to make a separate key for Weechat-Andoid. This way, if the key is compromised, you can simply remove it from your authorized keys file. Also, it is possible to limit the capabilities of the key to only access WeeChat. For instance, try putting this into your `~/.ssh/authorized_keys`:
 
 `no-agent-forwarding,no-X11-forwarding,permitopen="localhost:9000",command="echo 'This account can only be used for WeeChat relays'" ssh-rsa ...KEY DATA HERE...`
 
