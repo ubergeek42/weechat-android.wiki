@@ -12,7 +12,7 @@ the two in a number of ways, listed below.
 
 #### Configure WeeChat
 Since this relies on the relay plugin built into weechat, we need to configure 
-it first. Type `/help relay` to see the help on the `relay` plugn. The simplest
+it first. Type `/help relay` to see the help on the `relay` plugin. The simplest
 way to connect Weechat-Android and WeeChat is to add an insecure plain-text relay:
 
     /relay add weechat 8001
