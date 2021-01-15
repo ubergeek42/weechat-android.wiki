@@ -20,6 +20,14 @@ Relay is supposed to generate that message itself. Weechat-Android doesn't, but 
 
 You can customize the date (see http://strftime.org/) if you want or add colors (e.g. `${color:240}`)
 
+##### How do I tell apart channels that have the same name?
+
+When you are on different networks, you can be in two channels that share the same name. As the buffer list doesn't display network names, telling them apart could become an issue. It might be a good idea to rename one of the channels:
+
+    /buffer set short_name #new-name
+
+This name is arbitrary and can contain spaces and even emoji! You can help WeeChat to remember this setting using `buffer_autoset.py`
+
 ##### Samsung Androids killing the background service when power save is enabled
 
 Samsung phones running Android 6 (marshmallow), including the Galaxy S7 and S7 Edge, will randomly disconnect when the device is set to the first level of power save and the screen is off.  This issue causes alerts to not be received.
