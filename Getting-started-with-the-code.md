@@ -27,12 +27,15 @@ git clone https://github.com/ubergeek42/weechat-android.git
 cd weechat-android
 ./gradlew assembleDev
 ```
+You will get this error if Java is not installed:
 
-You will probably get this error if Android SDK is not installed:
+> ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Or this error if Android SDK is not installed:
 
 > SDK location not found. Define location with an ANDROID_SDK_ROOT environment variable or by setting the sdk.dir path in your project's local properties file at '.../weechat-android/local.properties'. 
 
-Install Android SDK and try again:
+Install Android SDK, which should include Java, and try again:
 
 ```bash
 sudo apt update && sudo apt install android-sdk
@@ -55,17 +58,36 @@ unzip commandlinetools-linux-6858069_latest.zip
 sudo cmdline-tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "build-tools;29.0.2" "platforms;android-29"
 ```
 
-If you try building again, the build will fail as Gradle needs a key to sign the apk. You can create the key like this:
+If you try building again, the build will fail as Gradle needs a key to sign the apk:
+
+> Keystore file not set for signing config dev
+
+You can create the key like this:
 
 ```bash
-export STORE=dev.jks
+export STORE=my-keystore.jks
+export ALIAS=weechat-android-dev
 export STOREPASS=password
 export KEYPASS=password
-keytool -genkey -v -keystore $STORE -alias wa -keyalg RSA -keysize 2048 -validity 10000 -storepass $STOREPASS -keypass $KEYPASS
+keytool -genkey -v -keystore $STORE -alias $ALIAS -keyalg RSA -keysize 2048 -validity 10000 -storepass $STOREPASS -keypass $KEYPASS
+```
+
+And configure Gradle to use it via properties:
+
+```bash
 echo devStorefile=`pwd`/$STORE >> ~/.gradle/gradle.properties
 echo devStorePassword=$STOREPASS >> ~/.gradle/gradle.properties
-echo devKeyAlias=wa >> ~/.gradle/gradle.properties
+echo devKeyAlias=$ALIAS >> ~/.gradle/gradle.properties
 echo devKeyPassword=$KEYPASS >> ~/.gradle/gradle.properties
+```
+
+Or environment variables:
+
+```bash
+export ORG_GRADLE_PROJECT_devStorefile=`pwd`/$STORE
+export ORG_GRADLE_PROJECT_devStorePassword=$STOREPASS
+export ORG_GRADLE_PROJECT_devKeyAlias=$ALIAS
+export ORG_GRADLE_PROJECT_devKeyPassword=$KEYPASS
 ```
 
 Now you are ready to build the apk!
@@ -76,7 +98,7 @@ ll app/build/outputs/apk/dev/app-dev.apk
 -rwxrwxrwx 1 user user 3451292 Jan 1 00:00 app/build/outputs/apk/dev/app-dev.apk
 ```
 
-You can also build a debug build using `./gradle assembleDebug` and a release build using `./gradle assembleRelease`, both unsigned.
+You can also make a debug build using `./gradle assembleDebug` and a release build using `./gradle assembleRelease`, both unsigned.
 
 #### Releasing new versions
 To make a new release, including [on F-Droid](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.ubergeek42.WeechatAndroid.yml) that requires a new version code and a tag:
