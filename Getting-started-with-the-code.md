@@ -18,6 +18,66 @@ There's a dubious module `cats` that does the logging. In dev/release builds, it
 #### Making dev/release builds
 Dev and release builds are necessary to see if the will work in a non-debug environment. In this builds, some code doesn't run, and some of it is stripped away by ProGuard. You will need to sign the app to make dev/release builds. Please see the instructions on how to do it in `gradle.properties` in the root folder.
 
+#### Building via command line
+
+Clone the repo and try building using Gradle:
+
+```bash
+git clone https://github.com/ubergeek42/weechat-android.git
+cd weechat-android
+./gradlew assembleDev
+```
+
+You will probably get this error if Android SDK is not installed:
+
+> SDK location not found. Define location with an ANDROID_SDK_ROOT environment variable or by setting the sdk.dir path in your project's local properties file at '.../weechat-android/local.properties'. 
+
+Install Android SDK and try again:
+
+```bash
+sudo apt update && sudo apt install android-sdk
+export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+./gradlew assembleDev
+```
+
+You will get an error such as the following:
+
+> Failed to install the following Android SDK packages as some licences have not been accepted.  
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;build-tools;29.0.2 Android SDK Build-Tools 29.0.2  
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;platforms;android-29 Android SDK Platform 29  
+> To build this project, accept the SDK license agreements and install the missing components using the Android Studio SDK Manager.  
+
+Install `sdkmanager` and the components as required. Get the latest tools [on android.com](https://developer.android.com/studio?pkg=tools#downloads):
+
+```bash
+wget https://dl.google.com/android/repository/commandlinetools-linux-6858069_latest.zip
+unzip commandlinetools-linux-6858069_latest.zip
+sudo cmdline-tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "build-tools;29.0.2" "platforms;android-29"
+```
+
+If you try building again, the build will fail as Gradle needs a key to sign the apk. You can create the key like this:
+
+```bash
+export STORE=dev.jks
+export STOREPASS=password
+export KEYPASS=password
+keytool -genkey -v -keystore $STORE -alias wa -keyalg RSA -keysize 2048 -validity 10000 -storepass $STOREPASS -keypass $KEYPASS
+echo devStorefile=`pwd`/$STORE >> ~/.gradle/gradle.properties
+echo devStorePassword=$STOREPASS >> ~/.gradle/gradle.properties
+echo devKeyAlias=wa >> ~/.gradle/gradle.properties
+echo devKeyPassword=$KEYPASS >> ~/.gradle/gradle.properties
+```
+
+Now you are ready to build the apk!
+
+```bash
+./gradlew assembleDev
+ll app/build/outputs/apk/dev/app-dev.apk
+-rwxrwxrwx 1 user user 3451292 Jan 1 00:00 app/build/outputs/apk/dev/app-dev.apk
+```
+
+You can also build a debug build using `./gradle assembleDebug` and a release build using `./gradle assembleRelease`, both unsigned.
+
 #### Releasing new versions
 To make a new release, including [on F-Droid](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.ubergeek42.WeechatAndroid.yml) that requires a new version code and a tag:
 
