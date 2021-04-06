@@ -90,3 +90,18 @@ Assuming `strings.xml` and French, run `git diff | vim -`, then:
 :syn spell toplevel
 :redraw
 ```
+
+### Simulate activity in WeeChat
+
+Add an alias
+
+```
+/alias add flood /eval /trigger addreplace message1_${buffer} timer 1496\;0\;0 "" "" "/print -buffer ${buffer.full_name} ${buffer} Lorem ipsum dolor sit amet, consectetur adipiscing elit";/eval /trigger addreplace message2_${buffer} timer 496\;0\;0 "" "" "/print -buffer ${buffer.full_name} ${buffer} Nam tincidunt lorem nibh";/eval /trigger addreplace highlight_${buffer} timer 5128\;0\;0 "" "" "/print -tags notify_highlight -buffer ${buffer.full_name} ${buffer} Highlight!"
+```
+
+Then open a few private windows and start a deluge of messages in them
+
+```
+/query Lorem,ipsum,dolor,sit,amet,consectetur,adipiscing,elit,sed,do,eiusmod,tempor,incididunt,ut,labore
+/allpv /flood
+```
