@@ -105,3 +105,9 @@ Then open a few private windows and start a deluge of messages in them
 /query Lorem,ipsum,dolor,sit,amet,consectetur,adipiscing,elit,sed,do,eiusmod,tempor,incididunt,ut,labore
 /allpv /flood
 ```
+
+To stop, run
+
+```
+/trigger del -all
+```
