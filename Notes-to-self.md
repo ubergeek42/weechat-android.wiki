@@ -18,6 +18,15 @@ unlimit-port-speed() {
 }
 ```
 
+### Simulate socket timeout
+
+To drop packets coming out from port 9000, and then to clear rules:
+
+```
+iptables -A OUTPUT -p tcp --sport 9000 -j DROP
+iptables -F
+```
+
 ### Git aliases
 
 #### Delete a branch but keep a reference to in
