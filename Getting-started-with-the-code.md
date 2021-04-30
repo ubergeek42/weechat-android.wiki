@@ -5,6 +5,14 @@ First, fork this repo and install [Android Studio](https://developer.android.com
 
 Once you have a running build, you can start changing the code. It's useful to make a new git branch for your changes, like “feature-make-cookies”. Once you have your commits on your branch, you can send a pull request. We don't have any particular requirements for the code, just make sure it's more or less in line with the other code.
 
+#### Useful links:
+ 
+ * [Introduction to Android Studio](https://developer.android.com/studio/intro)
+ * [WeeChat user’s guide](https://weechat.org/files/doc/devel/weechat_user.en.html)
+ * [WeeChat developer’s guide](https://weechat.org/files/doc/devel/weechat_dev.en.html) 
+ * [WeeChat Relay protocol](https://weechat.org/files/doc/devel/weechat_relay_protocol.en.html) 
+ * [WeeChat plugin API reference](https://weechat.org/files/doc/devel/weechat_plugin_api.en.html) 
+
 #### Cats
 There's a dubious module `cats` that does the logging. In dev/release builds, it's mostly stripped away by ProGuard. You can use it like this:
 
