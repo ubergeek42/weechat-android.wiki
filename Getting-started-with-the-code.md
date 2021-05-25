@@ -132,4 +132,4 @@ To make a new release, including [on F-Droid](https://gitlab.com/fdroid/fdroidda
 Please see us on the IRC channel regarding translations.
 
 ### Any problems?
-Our IRC channel is small but not dead. You are welcome on #weechat-android on freenode.
+Our IRC channel is small but not dead. You are welcome on #weechat-android on irc.libera.chat.
