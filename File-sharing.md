@@ -61,11 +61,11 @@ Here are some example configurations for some of the popular services. Please ma
 * [ttm.sh](https://ttm.sh/)
   * Upload URL: `https://ttm.sh`
 
-* [imgur](https://imgur.com/) (only images)
-  * Upload URL: `https://api.imgur.com/3/image.xml`
+* [imgur](https://imgur.com/) (only images and videos) ([Reference](https://apidocs.imgur.com/#c85c9dfc-7487-4de2-9ecd-66f727cf3139))
+  * Upload URL: `https://api.imgur.com/3/upload`
   * File field: `image`
   * Regex: `https://i.imgur.com/\w+\.\w+`
-  * Additional headers: `Authorization: Client-ID <your client id>`
+  * Additional headers: `Authorization: Client-ID <your client id>` (if anonymous) or `Authorization: Bearer <access token>` (if [authenticated](https://github.com/glowing-bear/glowing-bear/wiki/Getting-an-imgur-token-&-album-hash))
 
 * [catbox.moe](https://catbox.moe/)
   * Upload URL: `https://catbox.moe/user/api.php`
