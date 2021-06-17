@@ -61,7 +61,7 @@ Here are some example configurations for some of the popular services. Please ma
 * [ttm.sh](https://ttm.sh/)
   * Upload URL: `https://ttm.sh`
 
-* [imgur](https://imgur.com/) (only images and videos) ([Reference](https://apidocs.imgur.com/#c85c9dfc-7487-4de2-9ecd-66f727cf3139))
+* [imgur](https://imgur.com/) (only images) ([Reference](https://apidocs.imgur.com/#c85c9dfc-7487-4de2-9ecd-66f727cf3139))
   * Upload URL: `https://api.imgur.com/3/upload`
   * File field: `image`
   * Regex: `https://i.imgur.com/\w+\.\w+`
