@@ -26,7 +26,7 @@ curl -s --user user:pass \
 In this example:
 * Upload URL is `https://example.com`
 * File field is `file`
-* Regex is `^https://\\S+`
+* Regex is `^https://\S+`
 * Additional headers are `Additional: Header`. You can specify several headers on separate lines; name and value must be separated by `: ` (that's a comma followed by a space)
 * Additional fields are `additional=field`. You can specify several headers on separate lines; name and value must be separated by `=`
 * Authentication is `Basic`; User and Password are `user` and `pass` accordingly
