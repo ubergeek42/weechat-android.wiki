@@ -30,6 +30,8 @@ The last command will ask you to enter an “Export Password”, and this is the
 
 Tap on Connection → SSL settngs → Client certificate, enter the above mentioned Export Password, if any, and open or paste the file. If you see “Certificate stored inside security hardware”, you're good to go.
 
+If instead you see "error constructing MAC: java.security.InvalidKeyException: No installed provider supports this key [...]", it is likely that you are using the new openssl v3.  Add a `-legacy` flag to the `openssl pkcs12` command above and try again.
+
 #### Configuring server: nginx
 
 As WeeChat doesn't support client certificates by itself, you will have to tunnel the connection through something that does. One of the option is to use a web server such as nginx.
