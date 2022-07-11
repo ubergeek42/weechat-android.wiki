@@ -1,0 +1,3 @@
+Weechat-Android developers do not in any way collect, store or process your personal information. We do not employ any device or user identifiers, even for crash reporting.
+
+If you have installed Weechat-Android from Google Play, app configuration is automatically backed up to Google Drive. Google treats this data as personal information in accordance with [Google's Privacy Policy](https://www.google.com/privacypolicy/).
