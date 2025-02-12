@@ -16,7 +16,7 @@ The “Relay” section of the configuration should reflect the point of view of
 
 There is no need for any special configuration. However, if you are using a key, it's a good idea to make a separate key for Weechat-Andoid. This way, if the key is compromised, you can simply remove it from your authorized keys file. Also, it is possible to limit the capabilities of the key to only access WeeChat. For instance, try putting this into your `~/.ssh/authorized_keys`:
 
-`no-agent-forwarding,no-X11-forwarding,permitopen="localhost:9000",command="echo 'This account can only be used for WeeChat relays'" ssh-rsa ...KEY DATA HERE...`
+`restrict,port-forwarding,command="echo 'This account can only be used for WeeChat relays'" ssh-rsa ...KEY DATA HERE...`
 
 [Read more](https://askubuntu.com/questions/48129/how-to-create-a-restricted-ssh-user-for-port-forwarding) about how to lock down your SSH server.
 
