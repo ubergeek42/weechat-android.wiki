@@ -54,7 +54,7 @@ Put the resulting `relay.pem` into `~/.weechat/ssl/`. If you obtained the certif
 In WeeChat, set a password for your relay (consider using the `secure` module!), verify that the certificate has been set, and start listening for incoming SSL connections:
 
     /set relay.network.password your_strong_password_here
-    /relay sslcertkey
+    /relay tlscertkey
     /relay add ssl.weechat 9001
 
 ### Configuring client
