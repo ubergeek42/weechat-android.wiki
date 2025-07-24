@@ -43,7 +43,7 @@ You can also configure the way the paperclip button chooses images in Button set
 If you have a web server on your own, you can use it as an upload service for the app. There are plenty of frameworks that can do this. Some of these are:
 
 * [Single .php Filehost by Rouji](https://github.com/Rouji/single_php_filehost)
-* [The Null Pointer by mia-0](https://github.com/mia-0/0x0)
+* [The Null Pointer by mia-0](https://git.0x0.st/mia/0x0)
 * [This nginx configuration](https://stackoverflow.com/a/64583874/1449683)
 
 ### Using third-party services
