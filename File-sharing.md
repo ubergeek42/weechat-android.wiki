@@ -45,6 +45,12 @@ If you have a web server on your own, you can use it as an upload service for th
 * [Single .php Filehost by Rouji](https://github.com/Rouji/single_php_filehost)
 * [The Null Pointer by mia-0](https://git.0x0.st/mia/0x0)
 * [This nginx configuration](https://stackoverflow.com/a/64583874/1449683)
+* Using [Copyparty](https://github.com/9001/copyparty)
+  - Upload URL: `https://YourCopyParty.URL/OptionalSubfolder/?want=url` (the `?want=url` instructs Copyparty to give back a URL in the body instead of HTML)
+  - File Field: Set this to `f` (setting it to anything else or leaving it blank doesn't work)
+  - Authentication: Set to basic
+    - User: If you have set Copyparty to use usernames (`--usernames` or `usernames` in global config) then this will be your username for it, otherwise leave it blank.
+    - Password: Your Copyparty password
 
 ### Using third-party services
 
