@@ -86,3 +86,16 @@ Here are some example configurations for some of the popular services. Please ma
     reqtype=fileupload
     time=72h
     ```
+
+* [linx-server](https://github.com/andreimarcu/linx-server) instances (assuming an upload URL of `https://linx.tld/upload` and a resulting file of `https://linx.tld/file.ext`)
+  * Upload URL: `https://linx.tld/upload`
+  * File field: `file`
+  * Regex: `https:\/\/linx\.tld\/\w+\.\w+`
+  * Additional fields (required):
+    ```
+    Accept: application/json
+    ```
+  * Additional fields (optional):
+    * `Linx-Randomize`: `yes` to enable random file names
+    * `Linx-Delete-Key`: `delete-key-here` for use in deleting a file
+    * `Linx-Expiry`: `86400` expiry time, in seconds
