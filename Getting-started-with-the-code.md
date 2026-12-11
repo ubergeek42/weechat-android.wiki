@@ -111,20 +111,20 @@ You can also make a debug build using `./gradle assembleDebug` and a release bui
 #### Releasing new versions
 To make a new release, including [on F-Droid](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.ubergeek42.WeechatAndroid.yml) that requires a new version code and a tag:
 
+* If changing screenshots, optimize them first (win):
+  ```bat
+  for %i in (*.png) do pngout "%i" /k0 /force
+  ```
 * Update version code and name in `build.gradle.kts`:
   ```kt
   versionCode = 1_04_00
   versionName = "1.4"
   ```
-* Add changes to a file named after version code at `metadata/en-US/changelogs/10400.txt`
+* Add changes to a file named after version code at `metadata/en-US/changelogs/10400.txt`. List changes from the ones affecting the most users (such as UI changes) to the ones less impactful (such as minor bug fixes). Make bullet points with `*`.
 * Add the same changes to the `Readme.md`
-* If changing screenshots, optimize them first (win):
-  ```bat
-  for %i in (*.png) do pngout "%i" /k0 /force
-  ```
-* Make a release
+* Create and push an annotated tag with the new version. Tag must start with a `v`. The message should contain the same changes as above—these are used for GitHub releases (`--notes-from-tag`).
   ```bash
-  git tag -a v1.4 -m "v1.4"
+  git tag -a v1.4 # add changes here!
   git push --follow-tags
   ```
 
